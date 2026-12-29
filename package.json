@@ -1,0 +1,27 @@
+{
+  "name": "ai-testing-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hands-on AI Testing lab: Evals, Prompt Engineering, Fine-Tuning (QLoRA & API), and CI Regression Gates",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:datasets": "tsx evals/harness/cli-validate.ts --mode=schema",
+    "check:leakage": "tsx evals/harness/cli-validate.ts --mode=leakage",
+    "ci": "npm run typecheck && npm test && npm run validate:datasets && npm run check:leakage"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build & test outputs
+dist/
+coverage/
+.vitest/
+
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# ML artifacts & large model weights (never commit weights)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+finetuning/outputs/
+finetuning/checkpoints/
+
+# Scratch / temporary eval runs
+reports/tmp/
